@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Survivors - Epic Survival Game</title>
+    <link rel="canonical" href="https://monstersurvivors.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007AFF',
+                        secondary: '#5856D6',
+                        accent: '#FF2D55',
+                        dark: '#1C1C1E',
+                        light: '#F2F2F7',
+                        success: '#34C759',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .bg-gradient-game {
+                background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+            }
+            .glass-effect {
+                backdrop-filter: blur(10px);
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-inter bg-light text-dark min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="h-10 w-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                    <i class="fa fa-gamepad"></i>
+                </div>
+                <span class="text-xl font-bold text-dark">Monster Survivors</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-dark/80">
+                <a href="#game" class="font-medium hover:text-primary transition-colors">Play Now</a>
+                <a href="#about" class="font-medium hover:text-primary transition-colors">About</a>
+                <a href="#features" class="font-medium hover:text-primary transition-colors">Features</a>
+                <a href="#tips" class="font-medium hover:text-primary transition-colors">Tips</a>
+            </nav>
+            <button class="md:hidden text-dark/80">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-game text-white py-16 md:py-24 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop')] bg-cover bg-center"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-[clamp(2.5rem,6vw,4rem)] font-bold mb-6 leading-tight text-shadow">Monster Survivors</h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] mb-8 text-white/90">A thrilling survival game where you battle hordes of monsters, collect powerful upgrades, and become the ultimate survivor.</p>
+                <a href="#game" class="inline-flex items-center px-8 py-3 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-all transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    <i class="fa fa-play-circle mr-2"></i> Play Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Container Section -->
+    <section id="game" class="py-12 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-center mb-12">Play Monster Survivors</h2>
+            <div class="relative rounded-xl overflow-hidden shadow-2xl aspect-[16/9] max-w-5xl mx-auto bg-dark">
+                <!-- Game Loading Overlay -->
+                <div id="game-loading" class="absolute inset-0 flex items-center justify-center bg-dark/80 z-10">
+                    <div class="text-center">
+                        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
+                        <p class="text-white text-lg">Loading game...</p>
+                    </div>
+                </div>
+                <!-- Game iFrame -->
+                <iframe 
+                    src="https://cloud.onlinegames.io/games/2025/unity/monster-survivors/index-og.html" 
+                    class="w-full h-full border-0" 
+                    title="Monster Survivors Game" 
+                    onload="document.getElementById('game-loading').style.display='none'"
+                    allowfullscreen
+                ></iframe>
+            </div>
+            <div class="text-center mt-6 text-gray-500 text-sm">
+                <p>For the best experience, use the latest version of Chrome, Firefox, or Safari.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Game Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-center mb-4">About Monster Survivors</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">An action-packed survival game that challenges your skills and strategy.</p>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="prose prose-lg max-w-none">
+                    <p>Monster Survivors is an exciting survival game where you must fend off relentless waves of monsters while collecting experience points and powerful upgrades. The game combines elements of rogue-lite gameplay with intense action, creating a challenging and addictive experience.</p>
+                    
+                    <p>As you progress through each level, the monsters become stronger and more numerous, testing your ability to adapt and survive. With dozens of unique upgrades to choose from, you can customize your playstyle and develop powerful combinations to overcome even the most daunting challenges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-center mb-12">Game Features</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                    <div class="h-14 w-14 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-rocket text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Intense Gameplay</h3>
+                    <p class="text-gray-600">Experience fast-paced action as you battle increasingly difficult waves of monsters.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                    <div class="h-14 w-14 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-refresh text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Rogue-lite Elements</h3>
+                    <p class="text-gray-600">Each playthrough is unique with random upgrade drops and monster spawns.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                    <div class="h-14 w-14 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-star text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Powerful Upgrades</h3>
+                    <p class="text-gray-600">Collect and combine dozens of unique upgrades to create devastating builds.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                    <div class="h-14 w-14 bg-success/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-trophy text-success text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Challenging Bosses</h3>
+                    <p class="text-gray-600">Face off against epic bosses that require skill and strategy to defeat.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                    <div class="h-14 w-14 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-users text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Global Leaderboards</h3>
+                    <p class="text-gray-600">Compete with players worldwide for the highest score and longest survival time.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                    <div class="h-14 w-14 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-mobile text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Cross-Platform</h3>
+                    <p class="text-gray-600">Play on any device with seamless synchronization of your progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-center mb-12">Survival Tips</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-8">
+                    <!-- Tip 1 -->
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex-shrink-0 h-12 w-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">1</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Prioritize Movement Speed</h3>
+                            <p class="text-gray-600">Being able to outmaneuver monsters is crucial for survival. Invest in movement speed upgrades early to avoid getting surrounded.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 2 -->
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex-shrink-0 h-12 w-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">2</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Focus on Upgrade Synergies</h3>
+                            <p class="text-gray-600">Certain upgrades work extremely well together. Look for combinations that multiply your effectiveness in combat.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 3 -->
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex-shrink-0 h-12 w-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">3</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Don't Neglect Defense</h3>
+                            <p class="text-gray-600">While offensive capabilities are important, a good defense can mean the difference between surviving or being overwhelmed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-gradient-game text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold mb-6">Ready to Survive?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of players worldwide in this epic battle for survival. Can you become the ultimate Monster Survivor?</p>
+            <a href="#game" class="inline-flex items-center px-8 py-3 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-all transform hover:scale-105 shadow-lg hover:shadow-xl">
+                <i class="fa fa-play-circle mr-2"></i> Play Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white/70 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-6 md:mb-0">
+                    <div class="h-10 w-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                        <i class="fa fa-gamepad"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">Monster Survivors</span>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#game" class="hover:text-white transition-colors">Play Now</a>
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#features" class="hover:text-white transition-colors">Features</a>
+                    <a href="#tips" class="hover:text-white transition-colors">Tips</a>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                        <i class="fa fa-facebook"></i>
+                    </a>
+                    <a href="#" class="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                        <i class="fa fa-twitter"></i>
+                    </a>
+                    <a href="#" class="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                        <i class="fa fa-instagram"></i>
+                    </a>
+                    <a href="#" class="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                        <i class="fa fa-youtube-play"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2025 Monster Survivors. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 h-12 w-12 rounded-full bg-primary text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all z-50 hover:bg-primary/90">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Back to Top Functionality
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
